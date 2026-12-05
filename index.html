@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="description" content="Arcade and Console mode 30x20 grid space shooter game playable offline on mobile and desktop." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Space Shooter" />
+  <title>Space Shooter</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hud">
+      <div class="title-group">
+        <h1>SPACE SHOOTER</h1>
+        <span class="badge">30 × 20 Grid</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <span class="label">SCORE</span>
+          <span id="scoreValue" class="value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">BEST</span>
+          <span id="bestScoreValue" class="value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Game options">
+      <button id="installBtn" type="button" class="btn btn-install" hidden>
+        Install App
+      </button>
+      <button id="homeBtn" type="button" class="btn btn-secondary">
+        Home
+      </button>
+      <button id="modeToggleBtn" type="button" class="btn btn-secondary">
+        Mode: Arcade
+      </button>
+      <button id="soundToggleBtn" type="button" class="btn btn-secondary">
+        Sound: On
+      </button>
+      <button id="stopBtn" type="button" class="btn btn-danger" disabled>
+        Stop
+      </button>
+      <button id="restartBtn" type="button" class="btn btn-primary">
+        Restart
+      </button>
+    </section>
+
+    <p id="installTip" class="install-tip" hidden>
+      To install on iOS, tap <strong>Share</strong> and choose <strong>Add to Home Screen</strong>.
+    </p>
+
+    <section class="stage-wrapper">
+      <canvas
+        id="gameCanvas"
+        width="640"
+        height="440"
+        aria-label="Space Shooter game board"
+      ></canvas>
+
+      <div id="homeOverlay" class="overlay overlay-home visible" role="region" aria-label="Home menu">
+        <div class="overlay-card home-card">
+          <span id="homeStatusBadge" class="home-status">READY TO PLAY</span>
+          <h2 class="home-title">SPACE SHOOTER</h2>
+          <p id="homeSubtitle" class="overlay-message">
+            Start a new mission or resume your paused game.
+          </p>
+          <div class="overlay-actions">
+            <button id="resumeBtn" type="button" class="btn btn-primary btn-lg" disabled>
+              Resume
+            </button>
+            <button id="newGameBtn" type="button" class="btn btn-secondary btn-lg">
+              New Game
+            </button>
+          </div>
+          <p class="overlay-hint">Use <kbd>Stop</kbd> anytime to end the current game</p>
+        </div>
+      </div>
+
+      <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+        <div class="overlay-card">
+          <h2 id="overlayTitle">GAME OVER!</h2>
+          <p id="overlayMessage" class="overlay-message">
+            Final Score: <strong id="finalScoreValue">0</strong>
+          </p>
+          <div class="overlay-actions">
+            <button id="playAgainBtn" type="button" class="btn btn-primary btn-lg">
+              Play Again
+            </button>
+            <button id="gameOverHomeBtn" type="button" class="btn btn-secondary btn-lg">
+              Home
+            </button>
+          </div>
+          <p class="overlay-hint">Press <kbd>Enter</kbd> or <kbd>R</kbd> to restart</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="touch-controls" aria-label="Touch controls">
+      <button id="btnLeft" type="button" class="touch-btn" aria-label="Move Left">◀</button>
+      <button id="btnFire" type="button" class="touch-btn touch-fire" aria-label="Shoot">FIRE</button>
+      <button id="btnRight" type="button" class="touch-btn" aria-label="Move Right">▶</button>
+    </section>
+
+    <footer class="controls-bar">
+      <span><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd> Move</span>
+      <span><kbd>Space</kbd> Shoot</span>
+      <span><kbd>Esc</kbd> Home</span>
+      <span><kbd>X</kbd> Stop Game</span>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
